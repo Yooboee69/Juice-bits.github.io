@@ -10,10 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>try{var h=location.hash.slice(1);document.documentElement.dataset.edition=/^(java|bedrock)$/.test(h)?h:localStorage.getItem('jbl-edition')||'both'}catch(e){}</script>
+<script src="config.js" defer></script>
 <script src="script.js" defer></script>
-<script src="projects.js" defer></script>
+<script src="feed.js" defer></script>
+<script type="module" src="community.js"></script>
 </head>
-<body>
+<body data-page="shaders">
 
 <div id="site">
 <header><nav aria-label="Main">
@@ -23,16 +26,24 @@
     <li><a href="shaders.html" aria-current="page">SHADERS</a></li>
     <li><a href="mods.html">MODS</a></li>
     <li><a href="textures.html">TEXTURES</a></li>
+    <li><a href="index.html#videos">VIDEOS</a></li>
     <li><a href="index.html#server">SERVER</a></li>
-    <li><a href="index.html#socials">LINKS</a></li>
   </ul>
+  <div class="nav-tools">
+    <button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false">🔔<span id="badge" hidden></span></button>
+    <button class="account" id="account" type="button" hidden></button>
+  </div>
 </nav></header>
+<div id="inbox" hidden>
+  <h3>NOTIFICATIONS</h3>
+  <ul id="inboxList"></ul>
+</div>
 <aside class="social" aria-label="Social links">
   <a href="https://discord.gg/GHhaWnztXf" target="_blank" rel="noopener" aria-label="Discord"><img src="discord-logo.png" alt="" width="28" height="28"></a>
   <a href="https://youtube.com/@anti_spiral_mc" target="_blank" rel="noopener" aria-label="YouTube"><img src="youtube-logo.png" alt="" width="28" height="28"></a>
   <a href="https://www.patreon.com/cw/Antispiral0" target="_blank" rel="noopener" aria-label="Patreon"><img src="patreon-logo.png" alt="" width="28" height="28"></a>
   <a href="https://mcpedl.com/user/antispira1/" target="_blank" rel="noopener" aria-label="MCPEDL"><img src="mcpedl-logo.png" alt="" width="28" height="28"></a>
-  <a href="https://legacy.curseforge.com/members/antiispiral/followers" target="_blank" rel="noopener" aria-label="CurseForge"><img src="curseforge-logo.png" alt="" width="28" height="28"></a>
+  <a href="https://www.curseforge.com/members/antiispiral/projects" target="_blank" rel="noopener" aria-label="CurseForge"><img src="curseforge-logo.png" alt="" width="28" height="28"></a>
 </aside>
 <main>
 <section class="hero small">
@@ -40,30 +51,55 @@
   <div>
     <h1 class="title">SHADERS</h1>
     <p class="tagline">Light, sky and atmosphere</p>
-    <div class="tabs"><a href="#java">JAVA</a><a href="#bedrock">BEDROCK</a></div>
+    <div class="tabs" role="group" aria-label="Choose edition"><button type="button" data-pick="java">JAVA</button><button type="button" data-pick="bedrock">BEDROCK</button><button type="button" data-pick="both">BOTH</button></div>
   </div>
 </section>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Search…" aria-label="Search projects">
+  <select id="sort" aria-label="Sort projects"><option value="new">Newest</option><option value="top">Most downloaded</option><option value="az">A to Z</option></select>
+</div>
 <section class="block" id="java">
   <h2>JAVA EDITION</h2>
-  <div class="grid" data-feed="shaders" data-edition="java">
-    <article class="card"><div class="info"><span class="chip">IN DEVELOPMENT</span><h3>AntiSpiral Shaders</h3><p>Iris / OptiFine pack with a focus on the sky: clouds, sun, moon, stars and the End.</p></div></article>
-    <article class="card"><div class="info"><span class="chip">V1.2</span><h3>Qusar Cinematica</h3><p>Iris pack covering water, fog, weather, the Nether and the End, with Low, Medium and High profiles.</p></div></article>
-    <article class="card"><div class="info"><span class="chip">IN DEVELOPMENT</span><h3>SPARK Shaders</h3><p>Iris / OptiFine pack designed with Distant Horizons and Voxy support in mind.</p></div></article>
-  </div>
+  <div class="grid" data-feed="shaders" data-edition="java"></div>
 </section>
 <section class="block" id="bedrock">
   <h2>BEDROCK EDITION</h2>
-  <div class="grid" data-feed="shaders" data-edition="bedrock">
-    <article class="card"><img src="project1.png" alt="" loading="lazy" decoding="async"><div class="info"><span class="chip">ON MCPEDL</span><h3>Legacy Visual</h3><p>Volumetric rendering and cinematic lighting experiments inspired by surreal environments and distant storms.</p><a class="go" href="https://mcpedl.com/legacy-visuals/" target="_blank" rel="noopener">VIEW PROJECT →</a></div></article>
-    <article class="card"><div class="info"><span class="chip">IN DEVELOPMENT</span><h3>Newb X Reforge</h3><p>RenderDragon shader forked from devendrn's Newb X MCBE.</p></div></article>
-    <article class="card"><div class="info"><span class="chip">IN DEVELOPMENT</span><h3>Rebound Shader</h3><p>Deferred PBR pack with physical atmosphere, detailed water and cinematic post-processing.</p></div></article>
-    <article class="card"><div class="info"><span class="chip">IN DEVELOPMENT</span><h3>Newb10</h3><p>Lazurite-based shader with ambient occlusion, contact shadows and rounded boxy clouds.</p></div></article>
-    <article class="card"><div class="info"><span class="chip">IN DEVELOPMENT</span><h3>NXF</h3><p>RenderDragon shader with aurora skies and tuned plant lighting.</p></div></article>
-    <article class="card"><div class="info"><span class="chip">IN DEVELOPMENT</span><h3>VV Shader</h3><p>A shader built for Vibrant Visuals.</p></div></article>
+  <div class="grid" data-feed="shaders" data-edition="bedrock"></div>
+</section>
+<section class="block" id="comments">
+  <h2>COMMENTS</h2>
+  <div class="talk">
+    <button class="btn" id="signIn" type="button" hidden>SIGN IN WITH GOOGLE</button>
+    <form id="commentForm" hidden>
+      <textarea id="commentText" maxlength="500" rows="3" placeholder="Write a comment…" aria-label="Your comment" required></textarea>
+      <div class="row spread"><span id="counter">0/500</span><button class="btn" id="post" type="submit">POST</button></div>
+    </form>
+    <p class="note" id="talkNote" role="status">Comments appear once the site is online.</p>
+    <ul id="commentList"></ul>
+    <button class="btn" id="more" type="button" hidden>LOAD MORE</button>
   </div>
 </section>
 </main>
 <footer>Copyright 2026 by Juice &amp; Bits community<br>Under <span>ANTISPIRAL</span></footer>
 </div>
+<dialog id="profile" aria-labelledby="profileTitle">
+  <h3 id="profileTitle">YOUR PROFILE</h3>
+  <div id="pfp"></div>
+  <div class="row">
+    <button class="btn" id="pfpPick" type="button">CHANGE PICTURE</button>
+    <button class="link" id="pfpGoogle" type="button">Use Google picture</button>
+    <input id="pfpFile" type="file" accept="image/*" hidden>
+  </div>
+  <label for="displayName">Display name</label>
+  <input id="displayName" maxlength="32" autocomplete="nickname">
+  <p class="note">Your name and picture are public. Your email is never shown.</p>
+  <p class="note" id="profileMsg" role="status"></p>
+  <div class="row">
+    <button class="btn" id="saveProfile" type="button">SAVE</button>
+    <button class="link" id="signOut" type="button">Sign out</button>
+    <button class="link" id="closeProfile" type="button">Close</button>
+  </div>
+  <button class="link danger" id="deleteAccount" type="button">Delete account</button>
+</dialog>
 </body>
 </html>

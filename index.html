@@ -10,17 +10,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>try{var h=location.hash.slice(1);document.documentElement.dataset.edition=/^(java|bedrock)$/.test(h)?h:localStorage.getItem('jbl-edition')||'both'}catch(e){}</script>
 <script>try{if(location.hash||sessionStorage.getItem('entered'))document.documentElement.classList.add('skip')}catch(e){}</script>
 <noscript><style>.intro{display:none}</style></noscript>
+<script src="config.js" defer></script>
 <script src="script.js" defer></script>
+<script src="feed.js" defer></script>
+<script type="module" src="community.js"></script>
 </head>
-<body>
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+<body data-page="home">
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome">
   <img class="bg" src="background.png" alt="">
-  <div>
-    <p class="title" id="introTitle">JUICE &amp; BITS LABS</p>
+  <div id="introStart">
+    <p class="title">JUICE &amp; BITS LABS</p>
     <p class="tagline">ANTI SPIRAL</p>
     <button class="enter" id="enter" type="button">LET'S GO</button>
+  </div>
+  <div id="introEdition" hidden>
+    <p class="tagline">WHICH EDITION DO YOU PLAY?</p>
+    <div class="tabs big">
+      <button type="button" data-pick="java">JAVA</button>
+      <button type="button" data-pick="bedrock">BEDROCK</button>
+    </div>
+    <button class="link" type="button" data-pick="both">Show me both</button>
   </div>
 </div>
 <div id="site">
@@ -31,16 +43,24 @@
     <li><a href="shaders.html">SHADERS</a></li>
     <li><a href="mods.html">MODS</a></li>
     <li><a href="textures.html">TEXTURES</a></li>
+    <li><a href="index.html#videos">VIDEOS</a></li>
     <li><a href="index.html#server">SERVER</a></li>
-    <li><a href="index.html#socials">LINKS</a></li>
   </ul>
+  <div class="nav-tools">
+    <button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false">🔔<span id="badge" hidden></span></button>
+    <button class="account" id="account" type="button" hidden></button>
+  </div>
 </nav></header>
+<div id="inbox" hidden>
+  <h3>NOTIFICATIONS</h3>
+  <ul id="inboxList"></ul>
+</div>
 <aside class="social" aria-label="Social links">
   <a href="https://discord.gg/GHhaWnztXf" target="_blank" rel="noopener" aria-label="Discord"><img src="discord-logo.png" alt="" width="28" height="28"></a>
   <a href="https://youtube.com/@anti_spiral_mc" target="_blank" rel="noopener" aria-label="YouTube"><img src="youtube-logo.png" alt="" width="28" height="28"></a>
   <a href="https://www.patreon.com/cw/Antispiral0" target="_blank" rel="noopener" aria-label="Patreon"><img src="patreon-logo.png" alt="" width="28" height="28"></a>
   <a href="https://mcpedl.com/user/antispira1/" target="_blank" rel="noopener" aria-label="MCPEDL"><img src="mcpedl-logo.png" alt="" width="28" height="28"></a>
-  <a href="https://legacy.curseforge.com/members/antiispiral/followers" target="_blank" rel="noopener" aria-label="CurseForge"><img src="curseforge-logo.png" alt="" width="28" height="28"></a>
+  <a href="https://www.curseforge.com/members/antiispiral/projects" target="_blank" rel="noopener" aria-label="CurseForge"><img src="curseforge-logo.png" alt="" width="28" height="28"></a>
 </aside>
 <main>
 <section class="hero">
@@ -48,15 +68,26 @@
   <div>
     <h1 class="title">JUICE &amp; BITS LABS</h1>
     <p class="tagline">ATMOSPHERE • SHADERS • WORLDS • MODS • STARS</p>
+    <div class="tabs" role="group" aria-label="Choose edition"><button type="button" data-pick="java">JAVA</button><button type="button" data-pick="bedrock">BEDROCK</button><button type="button" data-pick="both">BOTH</button></div>
   </div>
 </section>
 <section class="block">
   <h2>EXPLORE</h2>
   <div class="grid">
-    <article class="card"><div class="info"><h3>SHADERS</h3><p>Skies, water, fog and light for Java and Bedrock.</p><a class="go cover" href="shaders.html">EXPLORE →</a></div></article>
-    <article class="card"><div class="info"><h3>MODS</h3><p>New features and performance work for Java and Bedrock.</p><a class="go cover" href="mods.html">EXPLORE →</a></div></article>
-    <article class="card"><div class="info"><h3>TEXTURE PACKS</h3><p>Java and Bedrock resource packs.</p><a class="go cover" href="textures.html">EXPLORE →</a></div></article>
+    <article class="card"><div class="info"><h3>SHADERS</h3><p>Skies, water, fog and light.</p><a class="go cover" href="shaders.html">EXPLORE →</a></div></article>
+    <article class="card"><div class="info"><h3>MODS</h3><p>Capes, performance and more.</p><a class="go cover" href="mods.html">EXPLORE →</a></div></article>
+    <article class="card"><div class="info"><h3>TEXTURE PACKS</h3><p>Resource packs for both editions.</p><a class="go cover" href="textures.html">EXPLORE →</a></div></article>
   </div>
+</section>
+<section class="block">
+  <h2>LATEST RELEASES</h2>
+  <p class="stats" id="stats"></p>
+  <div class="grid" id="latest"></div>
+</section>
+<section class="block" id="videos">
+  <h2>VIDEOS</h2>
+  <div class="grid" id="videoGrid"></div>
+  <iframe id="playlist" title="Latest videos from anti spiral" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy" hidden></iframe>
 </section>
 <section class="block about">
   <h2>ABOUT ME</h2>
@@ -76,14 +107,46 @@
 <section class="block" id="socials">
   <h2>LINKS</h2>
   <div class="grid">
-    <article class="card"><img src="youtube-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>YOUTUBE</h3><p>Shader showcases, cinematic Minecraft worlds and rendering experiments.</p><a class="go" href="https://youtube.com/@anti_spiral_mc" target="_blank" rel="noopener">OPEN CHANNEL →</a></div></article>
-    <article class="card"><img src="patreon-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>PATREON</h3><p>Support future experimental visual development.</p><a class="go" href="https://www.patreon.com/cw/Antispiral0" target="_blank" rel="noopener">SUPPORT →</a></div></article>
-    <article class="card"><img src="mcpedl-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>MCPEDL</h3><p>Minecraft Bedrock shader releases and project downloads.</p><a class="go" href="https://mcpedl.com/user/antispira1/" target="_blank" rel="noopener">OPEN PAGE →</a></div></article>
-    <article class="card"><img src="curseforge-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>CURSEFORGE</h3><p>Project uploads, shader archives and experimental builds.</p><a class="go" href="https://legacy.curseforge.com/members/antiispiral/followers" target="_blank" rel="noopener">OPEN PAGE →</a></div></article>
+    <article class="card"><img src="youtube-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>YOUTUBE</h3><p>Shader showcases, cinematic Minecraft worlds and rendering experiments.</p><a class="go cover" href="https://youtube.com/@anti_spiral_mc" target="_blank" rel="noopener">OPEN CHANNEL →</a></div></article>
+    <article class="card"><img src="patreon-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>PATREON</h3><p>Support future experimental visual development.</p><a class="go cover" href="https://www.patreon.com/cw/Antispiral0" target="_blank" rel="noopener">SUPPORT →</a></div></article>
+    <article class="card"><img src="mcpedl-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>MCPEDL</h3><p>Minecraft Bedrock shader releases and project downloads.</p><a class="go cover" href="https://mcpedl.com/user/antispira1/" target="_blank" rel="noopener">OPEN PAGE →</a></div></article>
+    <article class="card"><img src="curseforge-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>CURSEFORGE</h3><p>Project uploads, shader archives and experimental builds.</p><a class="go cover" href="https://www.curseforge.com/members/antiispiral/projects" target="_blank" rel="noopener">OPEN PAGE →</a></div></article>
+  </div>
+</section>
+<section class="block" id="comments">
+  <h2>COMMENTS</h2>
+  <div class="talk">
+    <button class="btn" id="signIn" type="button" hidden>SIGN IN WITH GOOGLE</button>
+    <form id="commentForm" hidden>
+      <textarea id="commentText" maxlength="500" rows="3" placeholder="Write a comment…" aria-label="Your comment" required></textarea>
+      <div class="row spread"><span id="counter">0/500</span><button class="btn" id="post" type="submit">POST</button></div>
+    </form>
+    <p class="note" id="talkNote" role="status">Comments appear once the site is online.</p>
+    <ul id="commentList"></ul>
+    <button class="btn" id="more" type="button" hidden>LOAD MORE</button>
   </div>
 </section>
 </main>
 <footer>Copyright 2026 by Juice &amp; Bits community<br>Under <span>ANTISPIRAL</span></footer>
 </div>
+<dialog id="profile" aria-labelledby="profileTitle">
+  <h3 id="profileTitle">YOUR PROFILE</h3>
+  <div id="pfp"></div>
+  <div class="row">
+    <button class="btn" id="pfpPick" type="button">CHANGE PICTURE</button>
+    <button class="link" id="pfpGoogle" type="button">Use Google picture</button>
+    <input id="pfpFile" type="file" accept="image/*" hidden>
+  </div>
+  <label for="displayName">Display name</label>
+  <input id="displayName" maxlength="32" autocomplete="nickname">
+  <p class="note">Your name and picture are public. Your email is never shown.</p>
+  <p class="note" id="profileMsg" role="status"></p>
+  <div class="row">
+    <button class="btn" id="saveProfile" type="button">SAVE</button>
+    <button class="link" id="signOut" type="button">Sign out</button>
+    <button class="link" id="closeProfile" type="button">Close</button>
+  </div>
+  <button class="link danger" id="deleteAccount" type="button">Delete account</button>
+</dialog>
 </body>
 </html>

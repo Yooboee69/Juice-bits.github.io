@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Replace PASTE_YOUR_UID with your User UID (Authentication > Users)
+    function isOwner() { return signedIn() && request.auth.uid == 'PASTE_YOUR_UID'; }
+    function signedIn() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function googleId() { return request.auth.token.firebase.identities['google.com'][0]; }
+
+    // Public profile: name and picture only
+    match /users/{uid} {
+      allow get: if true;
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name', 'photo'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 32
+        && request.resource.data.photo is string
+        && request.resource.data.photo.size() <= 60000
+        && request.resource.data.photo.matches('(https://lh[0-9][.]googleusercontent[.]com/.*|data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+)?');
+      allow delete: if isMe(uid);
+    }
+
+    // Private: which Google account a user is, so a block sticks
+    match /ids/{uid} {
+      allow get: if isMe(uid) || isOwner();
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['g'])
+        && request.resource.data.g == googleId();
+      allow delete: if isMe(uid);
+    }
+
+    match /bans/{id} {
+      allow read, write: if isOwner();
+    }
+
+    // One comment every 30 seconds
+    match /cooldown/{uid} {
+      allow get: if isMe(uid);
+      allow create: if isMe(uid) && request.resource.data.at == request.time;
+      allow update: if isMe(uid) && request.resource.data.at == request.time
+        && request.time > resource.data.at + duration.value(30, 's');
+      allow delete: if isMe(uid) && request.time > resource.data.at + duration.value(30, 's');
+    }
+
+    match /pages/{page}/comments/{id} {
+      allow read: if true;
+      allow create: if signedIn()
+        && page in ['home', 'shaders', 'mods', 'textures']
+        && request.resource.data.keys().hasOnly(['uid', 'text', 'edition', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.edition in ['java', 'bedrock', '']
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/ids/$(request.auth.uid))
+        && !exists(/databases/$(database)/documents/bans/$(googleId()))
+        && getAfter(/databases/$(database)/documents/cooldown/$(request.auth.uid)).data.at == request.time
+        && getAfter(/databases/$(database)/documents/cooldown/$(request.auth.uid)).data.ref == page + '/' + id;
+      allow delete: if isOwner() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+  }
+}
