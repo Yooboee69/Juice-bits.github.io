@@ -69,6 +69,9 @@ h3{font:700 1.6rem var(--display);letter-spacing:1px;margin-bottom:12px}
 .info p{line-height:1.7;color:var(--text);margin-bottom:20px}
 .go{margin-top:auto;padding-block:6px;font-size:.85rem;letter-spacing:2px}
 .cover::after{content:'';position:absolute;inset:0}
+.card[hidden]{display:none}
+.icon{width:64px;height:64px;margin-bottom:16px;border-radius:14px;object-fit:cover}
+.go~.go{margin-top:0}
 
 /* Server */
 .server{padding:clamp(24px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:22px}
