@@ -3,17 +3,42 @@ const firebaseConfig = window.SITE?.firebase ?? {};
 const OWNER_UID = window.SITE?.ownerUid ?? '';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
-const PAGES = ['home', 'shaders', 'mods', 'textures'];
+const PAGES = ['shaders', 'mods', 'textures', 'videos', 'community'];  // pages with comments
 const page = document.body.dataset.page;
 const $ = id => document.getElementById(id);
 
 const note = $('talkNote');
-const say = text => { note.textContent = text; };
+const say = text => { if (note) note.textContent = text; };
+
+/* ---------- log in / sign up box (works even before Firebase is set up) ---------- */
+const authBox = $('auth');
+const google = $('google');
+const authSay = text => { $('authMsg').textContent = text; };
+let joining = false;
+
+function openAuth(signingUp) {
+  joining = signingUp;
+  $('authTitle').textContent = signingUp ? 'SIGN UP' : 'LOG IN';
+  $('authText').textContent = signingUp
+    ? 'Create your account with Google, then pick your name and picture.'
+    : 'Welcome back. Continue with your Google account.';
+  authSay(firebaseConfig.apiKey ? '' : 'Sign-in is not switched on yet. Please check back soon.');
+  authBox.showModal();
+}
+google.disabled = true;
+$('login').addEventListener('click', () => openAuth(false));
+$('signup').addEventListener('click', () => openAuth(true));
+$('closeAuth').addEventListener('click', () => authBox.close());
+$('signIn')?.addEventListener('click', () => openAuth(false));
 
 if (!firebaseConfig.apiKey) {
   say('Comments and sign-in are not switched on yet.');
 } else {
-  start().catch(error => { console.error(error); say('Comments could not load. Check your connection and reload.'); });
+  start().catch(error => {
+    console.error(error);
+    say('Comments could not load. Check your connection and reload.');
+    authSay('Sign-in could not load. Check your connection and reload.');
+  });
 }
 
 async function start() {
@@ -51,6 +76,7 @@ async function start() {
     if (!src) return el('span', 'avatar', Array.from(profile?.name ?? '?')[0].toUpperCase());
     const img = el('img', 'avatar');
     img.src = src; img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onerror = () => img.replaceWith(avatar({ name: profile.name }));
     return img;
   }
 
@@ -73,7 +99,7 @@ async function start() {
     } catch (error) {
       if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error.code)) return;
       console.error(error);
-      say(signInErrors[error.code] ?? 'Sign-in failed. If you opened this inside another app, use Chrome or Safari.');
+      authSay(signInErrors[error.code] ?? 'Sign-in failed. If you opened this inside another app, use Chrome or Safari.');
     }
   }
 
@@ -84,7 +110,7 @@ async function start() {
 
     const ref = F.doc(db, 'users', user.uid);
     const snap = await F.getDoc(ref);
-    if (snap.exists()) return snap.data();
+    if (snap.exists()) { joining = false; return snap.data(); }
     const data = { name: cleanName(user.displayName), photo: googlePhoto(user.photoURL) };
     await F.setDoc(ref, data);
     return data;
@@ -92,17 +118,21 @@ async function start() {
 
   const accountButton = $('account');
   function showAccount() {
-    accountButton.replaceChildren(me ? avatar(myProfile) : el('span', 'label', 'SIGN IN'));
-    if (!me) accountButton.prepend(el('span', 'icon-user', '👤'));
-    accountButton.setAttribute('aria-label', me ? 'Your profile' : 'Sign in with Google');
-    $('signIn').hidden = Boolean(me);
-    $('commentForm').hidden = !me;
+    accountButton.replaceChildren(...(me ? [avatar(myProfile)] : []));
+    accountButton.hidden = !me;
+    $('login').hidden = $('signup').hidden = Boolean(me);
+    if ($('comments')) {
+      $('signIn').hidden = Boolean(me);
+      $('commentForm').hidden = !me;
+    }
   }
 
   A.onAuthStateChanged(auth, async user => {
     me = user;
     myProfile = null;
+    google.disabled = false;
     if (user) {
+      authBox.close();
       try {
         myProfile = await loadMyProfile(user);
         profiles.set(user.uid, Promise.resolve(myProfile));
@@ -115,11 +145,11 @@ async function start() {
     }
     showAccount();
     render();
+    if (user && joining) { joining = false; openProfile(); }   // brand-new account
   });
 
-  accountButton.hidden = false;
-  accountButton.addEventListener('click', () => (me ? openProfile() : signIn()));
-  $('signIn').addEventListener('click', signIn);
+  accountButton.addEventListener('click', () => openProfile());
+  google.addEventListener('click', signIn);
 
   /* ---------- profile and picture ---------- */
   let draftPhoto = '';
@@ -284,6 +314,8 @@ async function start() {
       queueMicrotask(render);
     }, error => { console.error(error); say('Comments could not load.'); });
   }
+
+  if (!$('comments')) return;                  // this page has no comments
 
   // Read comments only when the visitor gets near them (saves free quota)
   const lazy = new IntersectionObserver(entries => {

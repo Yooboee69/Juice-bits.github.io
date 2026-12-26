@@ -22,7 +22,7 @@ window.SITE = {
       url: 'https://www.curseforge.com/minecraft/mc-mods/ragdoll-cape-physics' }
   ],
 
-  modrinth: '',          // your Modrinth username
+  modrinth: 'AntiSpiral69',   // your Modrinth username
 
   youtube: {
     channelId: 'UC1t8xp8Lmh_vd6tCr_yH8xg',

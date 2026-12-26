@@ -62,7 +62,9 @@
     return [...merged.values()].filter(p => p.page);
   }
 
-  function card(p) {
+  const TYPE = { mods: 'MOD', shaders: 'SHADER', textures: 'TEXTURE PACK' };
+
+  function card(p, tagged) {
     const article = el('article', 'card show');
     if (p.image) {
       const banner = el('img');
@@ -78,6 +80,7 @@
     }
     const chips = el('div', 'chips');
     for (const text of [
+      tagged ? TYPE[p.page] : '',
       p.downloads ? `${p.downloads.toLocaleString('en')} downloads` : '',
       p.version ? `MC ${p.version}` : '',
       (p.loaders ?? []).slice(0, 3).join(' · '),
@@ -106,20 +109,22 @@
     const all = projects();
     const words = ($('search')?.value ?? '').trim().toLowerCase();
     const sort = $('sort')?.value ?? 'new';
+    const type = $('type')?.value ?? '';
     const order = {
       new: (a, b) => b.updated.localeCompare(a.updated),
       top: (a, b) => b.downloads - a.downloads,
       az: (a, b) => a.title.localeCompare(b.title)
     }[sort];
     for (const grid of document.querySelectorAll('[data-feed], #latest')) {
-      grid.dataset.empty = words ? 'No matches.' : 'Nothing published here yet.';
+      grid.dataset.empty = words || type ? 'No matches.' : 'Nothing published here yet.';
       if (!grid.dataset.feed) continue;
+      const mixed = grid.dataset.feed === 'all';
       grid.replaceChildren(...all
-        .filter(p => p.page === grid.dataset.feed && p.edition === grid.dataset.edition)
+        .filter(p => (mixed ? !type || p.page === type : p.page === grid.dataset.feed) && p.edition === grid.dataset.edition)
         .filter(p => `${p.title} ${p.summary ?? ''}`.toLowerCase().includes(words))
-        .sort(order).map(card));
+        .sort(order).map(p => card(p, mixed)));
     }
-    $('latest')?.replaceChildren(...[...all].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3).map(card));
+    $('latest')?.replaceChildren(...[...all].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 3).map(p => card(p, true)));
     const total = all.reduce((sum, p) => sum + p.downloads, 0);
     if ($('stats')) $('stats').textContent = total ? `${all.length} projects · ${total.toLocaleString('en')} total downloads` : '';
   }
@@ -243,7 +248,7 @@
   async function youtube() {
     const { apiKey, channelId } = SITE.youtube;
     if (!apiKey) { data.videos = []; return; }
-    const res = await getJSON('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=6'
+    const res = await getJSON('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=12'
       + `&playlistId=UU${channelId.slice(2)}&key=${encodeURIComponent(apiKey)}`);
     data.videos = (res?.items ?? []).filter(i => i.snippet.thumbnails?.medium).map(i => ({
       title: i.snippet.title, date: i.snippet.publishedAt, thumb: i.snippet.thumbnails.medium.url,
@@ -254,6 +259,7 @@
   const render = () => { renderProjects(); renderVideos(); renderInbox(); };
   $('search')?.addEventListener('input', renderProjects);
   $('sort')?.addEventListener('change', renderProjects);
+  $('type')?.addEventListener('change', renderProjects);
 
   // Changing config.js should show at once, so the saved copy is tied to it
   const stamp = JSON.stringify([SITE.projects, SITE.modrinth, SITE.youtube]);

@@ -28,7 +28,8 @@
       document.getElementById('introStart').hidden = true;
       const step = document.getElementById('introEdition');
       step.hidden = false;
-      step.querySelector('button').focus({ preventScroll: true });
+      step.tabIndex = -1;
+      step.focus({ preventScroll: true });   // so neither edition looks pre-selected
     });
     intro.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
       intro.classList.add('hidden');

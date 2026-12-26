@@ -6,17 +6,18 @@
 <title>Juice &amp; Bits Labs | Anti Spiral</title>
 <meta name="description" content="Minecraft shaders, mods and texture packs by Anti Spiral.">
 <meta name="theme-color" content="#030303">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5f0d9429">
 <script>try{var h=location.hash.slice(1);document.documentElement.dataset.edition=/^(java|bedrock)$/.test(h)?h:localStorage.getItem('jbl-edition')||'both'}catch(e){}</script>
 <script>try{if(location.hash||sessionStorage.getItem('entered'))document.documentElement.classList.add('skip')}catch(e){}</script>
 <noscript><style>.intro{display:none}</style></noscript>
-<script src="config.js" defer></script>
-<script src="script.js" defer></script>
-<script src="feed.js" defer></script>
-<script type="module" src="community.js"></script>
+<script src="config.js?v=5f0d9429" defer></script>
+<script src="script.js?v=5f0d9429" defer></script>
+<script src="feed.js?v=5f0d9429" defer></script>
+<script type="module" src="community.js?v=5f0d9429"></script>
 </head>
 <body data-page="home">
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome">
@@ -28,27 +29,30 @@
   </div>
   <div id="introEdition" hidden>
     <p class="tagline">WHICH EDITION DO YOU PLAY?</p>
-    <div class="tabs big">
-      <button type="button" data-pick="java">JAVA</button>
-      <button type="button" data-pick="bedrock">BEDROCK</button>
+    <div class="choose">
+      <button type="button" data-pick="java"><b>JAVA</b><small>PC · MAC · LINUX</small></button>
+      <button type="button" data-pick="bedrock"><b>BEDROCK</b><small>PHONE · CONSOLE · WINDOWS</small></button>
     </div>
     <button class="link" type="button" data-pick="both">Show me both</button>
   </div>
 </div>
 <div id="site">
 <header><nav aria-label="Main">
-  <a class="logo" href="index.html">JUICE &amp; BITS LABS</a>
+  <a class="logo" href="index.html">JUICE &amp; BITS<span class="long"> LABS</span></a>
   <ul>
     <li><a href="index.html" aria-current="page">HOME</a></li>
-    <li><a href="shaders.html">SHADERS</a></li>
+    <li><a href="explore.html">EXPLORE</a></li>
     <li><a href="mods.html">MODS</a></li>
+    <li><a href="shaders.html">SHADERS</a></li>
     <li><a href="textures.html">TEXTURES</a></li>
-    <li><a href="index.html#videos">VIDEOS</a></li>
-    <li><a href="index.html#server">SERVER</a></li>
+    <li><a href="videos.html">VIDEOS</a></li>
+    <li><a href="community.html">COMMUNITY</a></li>
   </ul>
   <div class="nav-tools">
-    <button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false">🔔<span id="badge" hidden></span></button>
-    <button class="account" id="account" type="button" hidden></button>
+    <button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5.5 2.5 7 2.5 7h-17s2.5-1.5 2.5-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="badge" hidden></span></button>
+    <button class="nav-btn" id="login" type="button">LOG IN</button>
+    <button class="nav-btn solid" id="signup" type="button">SIGN UP</button>
+    <button class="account" id="account" type="button" aria-label="Your profile" hidden></button>
   </div>
 </nav></header>
 <div id="inbox" hidden>
@@ -69,25 +73,22 @@
     <h1 class="title">JUICE &amp; BITS LABS</h1>
     <p class="tagline">ATMOSPHERE • SHADERS • WORLDS • MODS • STARS</p>
     <div class="tabs" role="group" aria-label="Choose edition"><button type="button" data-pick="java">JAVA</button><button type="button" data-pick="bedrock">BEDROCK</button><button type="button" data-pick="both">BOTH</button></div>
+    <p><a class="cta" href="explore.html">EXPLORE ALL PROJECTS →</a></p>
   </div>
 </section>
 <section class="block">
-  <h2>EXPLORE</h2>
-  <div class="grid">
-    <article class="card"><div class="info"><h3>SHADERS</h3><p>Skies, water, fog and light.</p><a class="go cover" href="shaders.html">EXPLORE →</a></div></article>
-    <article class="card"><div class="info"><h3>MODS</h3><p>Capes, performance and more.</p><a class="go cover" href="mods.html">EXPLORE →</a></div></article>
-    <article class="card"><div class="info"><h3>TEXTURE PACKS</h3><p>Resource packs for both editions.</p><a class="go cover" href="textures.html">EXPLORE →</a></div></article>
+  <h2>BROWSE</h2>
+  <div class="grid four">
+    <article class="card"><div class="info"><h3>MODS</h3><p>Capes, performance and more.</p><a class="go cover" href="mods.html">OPEN →</a></div></article>
+    <article class="card"><div class="info"><h3>SHADERS</h3><p>Skies, water, fog and light.</p><a class="go cover" href="shaders.html">OPEN →</a></div></article>
+    <article class="card"><div class="info"><h3>TEXTURE PACKS</h3><p>Packs for both editions.</p><a class="go cover" href="textures.html">OPEN →</a></div></article>
+    <article class="card"><div class="info"><h3>VIDEOS</h3><p>Showcases from the channel.</p><a class="go cover" href="videos.html">WATCH →</a></div></article>
   </div>
 </section>
 <section class="block">
   <h2>LATEST RELEASES</h2>
   <p class="stats" id="stats"></p>
   <div class="grid" id="latest"></div>
-</section>
-<section class="block" id="videos">
-  <h2>VIDEOS</h2>
-  <div class="grid" id="videoGrid"></div>
-  <iframe id="playlist" title="Latest videos from anti spiral" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy" hidden></iframe>
 </section>
 <section class="block about">
   <h2>ABOUT ME</h2>
@@ -96,39 +97,17 @@
   <p>Minecraft is simple. That simplicity is what makes atmosphere powerful.</p>
   <p>This is not just graphics work. It is worldbuilding through light, atmosphere and emotion.</p>
 </section>
-<section class="block" id="server">
-  <h2>OUR SERVER</h2>
-  <div class="server">
-    <a href="https://discord.gg/GHhaWnztXf" target="_blank" rel="noopener">discord.gg/GHhaWnztXf</a>
-    <p>Join the Juice &amp; Bits community for shaders, rendering research and cinematic atmosphere experiments.</p>
-    <iframe src="https://discord.com/widget?id=1430620660958236816&amp;theme=dark" title="Juice &amp; Bits Discord server" loading="lazy" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-  </div>
-</section>
-<section class="block" id="socials">
-  <h2>LINKS</h2>
-  <div class="grid">
-    <article class="card"><img src="youtube-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>YOUTUBE</h3><p>Shader showcases, cinematic Minecraft worlds and rendering experiments.</p><a class="go cover" href="https://youtube.com/@anti_spiral_mc" target="_blank" rel="noopener">OPEN CHANNEL →</a></div></article>
-    <article class="card"><img src="patreon-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>PATREON</h3><p>Support future experimental visual development.</p><a class="go cover" href="https://www.patreon.com/cw/Antispiral0" target="_blank" rel="noopener">SUPPORT →</a></div></article>
-    <article class="card"><img src="mcpedl-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>MCPEDL</h3><p>Minecraft Bedrock shader releases and project downloads.</p><a class="go cover" href="https://mcpedl.com/user/antispira1/" target="_blank" rel="noopener">OPEN PAGE →</a></div></article>
-    <article class="card"><img src="curseforge-banner.png" alt="" loading="lazy" decoding="async"><div class="info"><h3>CURSEFORGE</h3><p>Project uploads, shader archives and experimental builds.</p><a class="go cover" href="https://www.curseforge.com/members/antiispiral/projects" target="_blank" rel="noopener">OPEN PAGE →</a></div></article>
-  </div>
-</section>
-<section class="block" id="comments">
-  <h2>COMMENTS</h2>
-  <div class="talk">
-    <button class="btn" id="signIn" type="button" hidden>SIGN IN WITH GOOGLE</button>
-    <form id="commentForm" hidden>
-      <textarea id="commentText" maxlength="500" rows="3" placeholder="Write a comment…" aria-label="Your comment" required></textarea>
-      <div class="row spread"><span id="counter">0/500</span><button class="btn" id="post" type="submit">POST</button></div>
-    </form>
-    <p class="note" id="talkNote" role="status">Comments appear once the site is online.</p>
-    <ul id="commentList"></ul>
-    <button class="btn" id="more" type="button" hidden>LOAD MORE</button>
-  </div>
-</section>
+
 </main>
 <footer>Copyright 2026 by Juice &amp; Bits community<br>Under <span>ANTISPIRAL</span></footer>
 </div>
+<dialog id="auth" aria-labelledby="authTitle">
+  <h3 id="authTitle">LOG IN</h3>
+  <p class="note" id="authText"></p>
+  <button class="btn wide" id="google" type="button">CONTINUE WITH GOOGLE</button>
+  <p class="note" id="authMsg" role="status"></p>
+  <button class="link" id="closeAuth" type="button">Close</button>
+</dialog>
 <dialog id="profile" aria-labelledby="profileTitle">
   <h3 id="profileTitle">YOUR PROFILE</h3>
   <div id="pfp"></div>

@@ -24,7 +24,7 @@ To unblock someone: Firestore Database > bans > delete their entry.
    Websites = your domain/*   and   API = YouTube Data API v3.
 4. Paste it into `youtube.apiKey` in config.js.
 
-Without a key, the Videos section still shows your newest uploads in
+Without a key, the Videos page still shows your newest uploads in
 YouTube's player, but the bell only lists project updates.
 
 ## New projects

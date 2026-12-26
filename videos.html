@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Videos | Juice &amp; Bits Labs</title>
+<meta name="description" content="Shader showcases and builds from anti spiral.">
+<meta name="theme-color" content="#030303">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400&display=swap">
+<link rel="stylesheet" href="style.css?v=5f0d9429">
+<script>try{var h=location.hash.slice(1);document.documentElement.dataset.edition=/^(java|bedrock)$/.test(h)?h:localStorage.getItem('jbl-edition')||'both'}catch(e){}</script>
+<script src="config.js?v=5f0d9429" defer></script>
+<script src="script.js?v=5f0d9429" defer></script>
+<script src="feed.js?v=5f0d9429" defer></script>
+<script type="module" src="community.js?v=5f0d9429"></script>
+</head>
+<body data-page="videos">
+
+<div id="site">
+<header><nav aria-label="Main">
+  <a class="logo" href="index.html">JUICE &amp; BITS<span class="long"> LABS</span></a>
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="explore.html">EXPLORE</a></li>
+    <li><a href="mods.html">MODS</a></li>
+    <li><a href="shaders.html">SHADERS</a></li>
+    <li><a href="textures.html">TEXTURES</a></li>
+    <li><a href="videos.html" aria-current="page">VIDEOS</a></li>
+    <li><a href="community.html">COMMUNITY</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5.5 2.5 7 2.5 7h-17s2.5-1.5 2.5-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="badge" hidden></span></button>
+    <button class="nav-btn" id="login" type="button">LOG IN</button>
+    <button class="nav-btn solid" id="signup" type="button">SIGN UP</button>
+    <button class="account" id="account" type="button" aria-label="Your profile" hidden></button>
+  </div>
+</nav></header>
+<div id="inbox" hidden>
+  <h3>NOTIFICATIONS</h3>
+  <ul id="inboxList"></ul>
+</div>
+<aside class="social" aria-label="Social links">
+  <a href="https://discord.gg/GHhaWnztXf" target="_blank" rel="noopener" aria-label="Discord"><img src="discord-logo.png" alt="" width="28" height="28"></a>
+  <a href="https://youtube.com/@anti_spiral_mc" target="_blank" rel="noopener" aria-label="YouTube"><img src="youtube-logo.png" alt="" width="28" height="28"></a>
+  <a href="https://www.patreon.com/cw/Antispiral0" target="_blank" rel="noopener" aria-label="Patreon"><img src="patreon-logo.png" alt="" width="28" height="28"></a>
+  <a href="https://mcpedl.com/user/antispira1/" target="_blank" rel="noopener" aria-label="MCPEDL"><img src="mcpedl-logo.png" alt="" width="28" height="28"></a>
+  <a href="https://www.curseforge.com/members/antiispiral/projects" target="_blank" rel="noopener" aria-label="CurseForge"><img src="curseforge-logo.png" alt="" width="28" height="28"></a>
+</aside>
+<main>
+<section class="hero small">
+  <img class="bg" src="background.png" alt="">
+  <div>
+    <h1 class="title">VIDEOS</h1>
+    <p class="tagline">Showcases, builds and experiments</p>
+    <p><a class="cta" href="https://youtube.com/@anti_spiral_mc" target="_blank" rel="noopener">SUBSCRIBE ON YOUTUBE →</a></p>
+  </div>
+</section>
+<section class="block">
+  <h2>LATEST UPLOADS</h2>
+  <div class="grid" id="videoGrid"></div>
+  <iframe id="playlist" width="560" height="315" title="Latest videos from anti spiral" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" hidden></iframe>
+</section>
+<section class="block" id="comments">
+  <h2>COMMENTS</h2>
+  <div class="talk">
+    <button class="btn" id="signIn" type="button">LOG IN TO COMMENT</button>
+    <form id="commentForm" hidden>
+      <textarea id="commentText" maxlength="500" rows="3" placeholder="Write a comment…" aria-label="Your comment" required></textarea>
+      <div class="row spread"><span id="counter">0/500</span><button class="btn" id="post" type="submit">POST</button></div>
+    </form>
+    <p class="note" id="talkNote" role="status">Comments appear once the site is online.</p>
+    <ul id="commentList"></ul>
+    <button class="btn" id="more" type="button" hidden>LOAD MORE</button>
+  </div>
+</section>
+</main>
+<footer>Copyright 2026 by Juice &amp; Bits community<br>Under <span>ANTISPIRAL</span></footer>
+</div>
+<dialog id="auth" aria-labelledby="authTitle">
+  <h3 id="authTitle">LOG IN</h3>
+  <p class="note" id="authText"></p>
+  <button class="btn wide" id="google" type="button">CONTINUE WITH GOOGLE</button>
+  <p class="note" id="authMsg" role="status"></p>
+  <button class="link" id="closeAuth" type="button">Close</button>
+</dialog>
+<dialog id="profile" aria-labelledby="profileTitle">
+  <h3 id="profileTitle">YOUR PROFILE</h3>
+  <div id="pfp"></div>
+  <div class="row">
+    <button class="btn" id="pfpPick" type="button">CHANGE PICTURE</button>
+    <button class="link" id="pfpGoogle" type="button">Use Google picture</button>
+    <input id="pfpFile" type="file" accept="image/*" hidden>
+  </div>
+  <label for="displayName">Display name</label>
+  <input id="displayName" maxlength="32" autocomplete="nickname">
+  <p class="note">Your name and picture are public. Your email is never shown.</p>
+  <p class="note" id="profileMsg" role="status"></p>
+  <div class="row">
+    <button class="btn" id="saveProfile" type="button">SAVE</button>
+    <button class="link" id="signOut" type="button">Sign out</button>
+    <button class="link" id="closeProfile" type="button">Close</button>
+  </div>
+  <button class="link danger" id="deleteAccount" type="button">Delete account</button>
+</dialog>
+</body>
+</html>

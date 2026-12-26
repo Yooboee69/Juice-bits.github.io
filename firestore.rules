@@ -49,7 +49,7 @@ service cloud.firestore {
     match /pages/{page}/comments/{id} {
       allow read: if true;
       allow create: if signedIn()
-        && page in ['home', 'shaders', 'mods', 'textures']
+        && page in ['shaders', 'mods', 'textures', 'videos', 'community']
         && request.resource.data.keys().hasOnly(['uid', 'text', 'edition', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.text is string
