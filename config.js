@@ -31,10 +31,10 @@ window.SITE = {
 
   // Sign-in and comments (see SETUP.md). These values are meant to be public.
   firebase: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    appId: ''
+    apiKey: 'AIzaSyCyEmm22RINbYuBvacDk_koJdTr-IzLMEU',
+    authDomain: 'my-website-17c36.firebaseapp.com',
+    projectId: 'my-website-17c36',
+    appId: '1:839628964593:web:52e2400cbb682beca49f50'
   },
   ownerUid: ''           // your User UID: OWNER badge and moderation
 };
